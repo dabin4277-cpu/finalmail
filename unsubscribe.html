@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>수신거부 | Gene Bioscience</title>
+  <style>
+    body {font-family:'Noto Sans KR',sans-serif;background:#f9fafb;text-align:center;margin:0;padding:40px;}
+    .container {max-width:460px;margin:auto;background:#fff;padding:30px;border-radius:16px;
+      box-shadow:0 8px 24px rgba(15,23,42,0.08);}
+    .logo {height:40px;margin-bottom:14px;}
+    input[type="email"] {width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:14px;}
+    button {background:#2563eb;color:#fff;border:none;padding:12px 18px;border-radius:10px;width:100%;cursor:pointer;margin-top:8px;}
+    .backbtn {background:#64748b;}
+    .ok {margin-top:14px;font-size:0.95rem;color:#059669;display:none;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="./assets/logo.jpg" alt="Gene Bioscience" class="logo"/>
+    <h1>메일 수신 거부</h1>
+    <p>이메일 주소를 입력 후 "수신거부하기" 버튼을 눌러주세요.</p>
+    <input type="email" id="emailInput" placeholder="이메일 주소 입력" required />
+    <button onclick="unsubscribe()">수신거부하기</button>
+    <button class="backbtn" onclick="window.location.href='index.html'">← 메인으로</button>
+    <iframe id="gasFrame" style="display:none;"></iframe>
+    <div id="okMsg" class="ok">수신거부가 완료되었습니다.</div>
+  </div>
+  <script>
+    function validateEmail(email){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);}
+    function showOk(){document.getElementById('okMsg').style.display='block';alert('수신거부가 완료되었습니다.');}
+    function unsubscribe(){
+      const email=document.getElementById("emailInput").value.trim();
+      if(!email) return alert("이메일 주소를 입력해주세요.");
+      if(!validateEmail(email)) return alert("올바른 이메일 주소 형식이 아닙니다.");
+      const api="https://script.google.com/macros/s/AKfycbxJsWO_lq97rjzjPp4UlqaGsnMMm5kcRYasRztovjGvLZ13lzQuW-CWnUUMsnBsi2b3/exec";
+      const url=api+"?email="+encodeURIComponent(email);
+      const iframe=document.getElementById("gasFrame");
+      let done=false;
+      iframe.onload=function(){if(done)return;done=true;showOk();};
+      setTimeout(function(){if(done)return;done=true;showOk();},2000);
+      iframe.src=url;
+    }
+  </script>
+</body>
+</html>
